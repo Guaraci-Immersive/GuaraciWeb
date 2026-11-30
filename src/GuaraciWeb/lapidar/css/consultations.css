@@ -36,9 +36,9 @@
     width: 34px;
     height: 34px;
     border-radius: var(--radius-sm);
-    background-color: var(--color-primary-light);
-    color: var(--color-primary);
-    font-size: 0.82rem;
+    background-color: var(--color-primary);
+    color: #ffffff;
+    font-size: 1.3rem;
 }
 
 .consultation-item__content {

@@ -1,6 +1,6 @@
-# Lapidar Telemedicina Frontend
+# Guaraci Telemedicina Frontend
 
-Frontend web da aplicação de telemedicina da Lapidar, responsável por exibir o painel do fisioterapeuta, gerenciar pacientes, iniciar sessões, acompanhar transmissões em tempo real e consultar dados do perfil.
+Frontend web da aplicação de telemedicina da Guaraci, responsável por exibir o painel do fisioterapeuta, gerenciar pacientes, iniciar sessões, acompanhar transmissões em tempo real e consultar dados do perfil.
 
 ## Visão geral
 
@@ -12,6 +12,7 @@ Este projeto é uma interface estática em HTML, CSS e JavaScript, sem framework
 - CSS3
 - JavaScript ES Modules
 - Fetch API para comunicação com o backend
+- SockJS e STOMP (via CDN) e WebRTC para a transmissão ao vivo
 - LocalStorage para persistência simples de sessão no navegador
 
 ## Estrutura do projeto
@@ -21,9 +22,12 @@ src/GuaraciWeb/lapidar/
 ├── index.html
 ├── README.md
 ├── assets/
+│   ├── icons/
 │   └── logo/
+├── fonts/
 ├── css/
 │   ├── consultations.css
+│   ├── fonts.css
 │   ├── global.css
 │   ├── header.css
 │   ├── layout.css
@@ -48,11 +52,11 @@ src/GuaraciWeb/lapidar/
 
 - `js/main.js`: inicializa a aplicação ao carregar a página
 - `js/api.js`: centraliza as requisições HTTP para a API
-- `js/patient.js`: gerenciamento de pacientes
-- `js/session.js`: início da transmissão/sessão
-- `js/realtime.js`: integração em tempo real
+- `js/patient.js`: dados do paciente e carregamento da lista do fisioterapeuta
+- `js/session.js`: formulário "Entrar na sessão" e início da transmissão
+- `js/realtime.js`: timeline de atividade em tempo real
 - `js/profile.js`: perfil do profissional
-- `js/live.js`: fluxo de live/atendimento
+- `js/live.js`: fluxo de live/atendimento (WebSocket/STOMP e WebRTC)
 
 ## Requisitos
 
@@ -78,6 +82,24 @@ http://localhost:8000
 
 > Recomendado: usar um servidor local em vez de abrir o `index.html` diretamente, para evitar problemas de carregamento de módulos e caminhos de assets.
 
+## Identidade visual
+
+- **Cores:** definidas em `css/variables.css` (variáveis `--color-*`). Altere as cores por lá, e não com valores soltos nos outros arquivos CSS.
+- **Fontes:** Nexa (corpo do texto) e Novecento Sans Wide (títulos), carregadas por `css/fonts.css`.
+- **Ícones e logo:** arquivos PNG em `assets/icons/` e `assets/logo/`.
+
+### Arquivos de fonte
+
+Os arquivos das fontes **não estão versionados** no repositório. Para ver a tipografia correta, copie-os para a pasta `fonts/` (ao lado de `css/`) com estes nomes, em `.otf` ou `.ttf`:
+
+- `Nexa-ExtraLight`
+- `Nexa-Heavy`
+- `Novecentosanswide-Light`
+- `Novecentosanswide-Normal`
+- `Novecentosanswide-DemiBold`
+
+Sem eles, o navegador usa uma fonte reserva (Inter ou a fonte padrão do sistema).
+
 ## Configuração da API
 
 O cliente API está definido em `js/api.js` com:
@@ -86,7 +108,7 @@ O cliente API está definido em `js/api.js` com:
 const API_BASE_URL = "http://localhost:8080/api/metaquest";
 ```
 
-Se a API estiver em outra porta ou domínio, ajuste esse valor antes de rodar a aplicação.
+O `js/live.js` mantém suas próprias constantes (`API_URL` e `WEBSOCKET_URL`). Se a API estiver em outra porta ou domínio, ajuste esse valor em `js/api.js` e também em `js/live.js` antes de rodar a aplicação.
 
 ## Fluxo principal
 

@@ -18,17 +18,10 @@
 
     <!--
         Fontes:
-        Plus Jakarta Sans: títulos
-        Inter: corpo do texto
-        display=swap evita texto invisível enquanto a fonte carrega.
+        Nexa: corpo do texto
+        Novecento Sans Wide: títulos
+        Carregadas localmente pelo css/fonts.css (pasta /fonts).
     -->
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
-        rel="stylesheet"
-    >
 
     <!--
         Folhas de estilo:
@@ -39,6 +32,7 @@
         arquivos específicos: estilos de cada seção
     -->
 
+    <link rel="stylesheet" href="css/fonts.css">
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/variables.css">
     <link rel="stylesheet" href="css/global.css">
@@ -69,22 +63,21 @@
                 <div class="sidebar__brand">
 
                     <!--
-                        TODO: substituir "LAPIDAR" pelo nome definitivo da empresa.
-                        O espaço da logo também poderá ser utilizado futuramente.
+                        Logo temporária (Guaraci Telemedicina).
+                        Arquivo: assets/logo/logo-circular.png
+                        TODO: substituir pela logo definitiva quando existir.
                     -->
 
                     <a
                         href="#"
                         class="brand"
-                        aria-label="Lapidar Telemedicina"
+                        aria-label="Guaraci Telemedicina"
                     >
-                        <span class="brand__name">
-                            LAPIDAR
-                        </span>
-
-                        <span class="brand__subtitle">
-                            TELEMEDICINA
-                        </span>
+                        <img
+                            src="assets/logo/logo-circular.png"
+                            alt="Guaraci Telemedicina"
+                            class="brand__logo"
+                        >
                     </a>
 
                 </div>
@@ -110,7 +103,10 @@
                                 class="navigation__icon"
                                 aria-hidden="true"
                             >
-                                ⌂
+                                <img
+                                    src="assets/icons/casa-ativo.png"
+                                    alt=""
+                                >
                             </span>
 
                             <span class="navigation__label">
@@ -137,7 +133,10 @@
                                 class="navigation__icon"
                                 aria-hidden="true"
                             >
-                                ▣
+                                <img
+                                    src="assets/icons/calendario-branco.png"
+                                    alt=""
+                                >
                             </span>
 
                             <span class="navigation__label">
@@ -153,7 +152,10 @@
                                 class="navigation__icon"
                                 aria-hidden="true"
                             >
-                                ▤
+                                <img
+                                    src="assets/icons/lista-branco.png"
+                                    alt=""
+                                >
                             </span>
 
                             <span class="navigation__label">
@@ -169,7 +171,10 @@
                                 class="navigation__icon"
                                 aria-hidden="true"
                             >
-                                ♟
+                                <img
+                                    src="assets/icons/perfil-branco.png"
+                                    alt=""
+                                >
                             </span>
 
                             <span class="navigation__label">
@@ -196,7 +201,10 @@
                                 class="navigation__icon"
                                 aria-hidden="true"
                             >
-                                ◉
+                                <img
+                                    src="assets/icons/meus-pacientes.png"
+                                    alt=""
+                                >
                             </span>
 
                             <span class="navigation__label">
@@ -212,7 +220,10 @@
                                 class="navigation__icon"
                                 aria-hidden="true"
                             >
-                                +
+                                <img
+                                    src="assets/icons/paciente-add.png"
+                                    alt=""
+                                >
                             </span>
 
                             <span class="navigation__label">
@@ -239,7 +250,10 @@
                                 class="navigation__icon"
                                 aria-hidden="true"
                             >
-                                ●
+                                <img
+                                    src="assets/icons/do-utilizador-branco.png"
+                                    alt=""
+                                >
                             </span>
 
                             <span class="navigation__label">
@@ -255,7 +269,10 @@
                                 class="navigation__icon"
                                 aria-hidden="true"
                             >
-                                ♧
+                                <img
+                                    src="assets/icons/notificacao-branco.png"
+                                    alt=""
+                                >
                             </span>
 
                             <span class="navigation__label">
@@ -303,15 +320,17 @@
                             class="doctor-profile__avatar"
                             aria-label="Ícone do perfil do médico"
                         >
-                            <span aria-hidden="true">
-                                ●
-                            </span>
+                            <img
+                                src="assets/icons/do-utilizador-branco.png"
+                                alt=""
+                                aria-hidden="true"
+                            >
                         </div>
 
                         <div class="doctor-profile__information">
 
                             <strong class="doctor-profile__name">
-                                Dr. Nome do Doutor
+                                Dr. Rafael Souza
                             </strong>
 
                             <span class="doctor-profile__crm">
@@ -384,7 +403,7 @@
                         class="header__patient-name"
                         id="current-patient-name"
                     >
-                        João da Silva
+                        Carlos Lima
                     </strong>
 
                 </div>
@@ -439,9 +458,11 @@
                         class="header__action"
                         aria-label="Notificações"
                     >
-                        <span aria-hidden="true">
-                            ♧
-                        </span>
+                        <img
+                            src="assets/icons/notificacao.png"
+                            alt=""
+                            aria-hidden="true"
+                        >
                     </button>
 
                     <button
@@ -449,9 +470,11 @@
                         class="header__action"
                         aria-label="Configurações"
                     >
-                        <span aria-hidden="true">
-                            ⚙
-                        </span>
+                        <img
+                            src="assets/icons/config.png"
+                            alt=""
+                            aria-hidden="true"
+                        >
                     </button>
 
                 </div>
@@ -508,7 +531,7 @@
                                 aria-label="Ícone do paciente"
                             >
                                 <span class="patient-card__initials">
-                                    JS
+                                    CL
                                 </span>
                             </div>
 
@@ -518,7 +541,7 @@
                             <div class="patient-card__information">
 
                                 <h3 class="patient-card__name">
-                                    João da Silva
+                                    Carlos Lima
                                 </h3>
 
                                 <ul class="patient-card__details">
@@ -529,7 +552,10 @@
                                             class="patient-card__detail-icon"
                                             aria-hidden="true"
                                         >
-                                            ♟
+                                            <img
+                                                src="assets/icons/perfil-cinza.png"
+                                                alt=""
+                                            >
                                         </span>
 
                                         <span>
@@ -581,7 +607,7 @@
                                         </span>
 
                                         <span>
-                                            joaodasilva@email.com
+                                            carlos.lima@email.com
                                         </span>
 
                                     </li>
@@ -965,7 +991,10 @@
                                         class="timeline-item__download"
                                         aria-label="Baixar exame_lab.pdf"
                                     >
-                                        ↓
+                                        <img
+                                            src="assets/icons/download-cinza.png"
+                                            alt=""
+                                        >
                                     </button>
 
                                 </div>

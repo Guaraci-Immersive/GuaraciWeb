@@ -21,8 +21,8 @@
     height: 64px;
     min-width: 64px;
     border-radius: 50%;
-    background-color: var(--color-primary-light);
-    color: var(--color-primary);
+    background-color: var(--color-primary);
+    color: #ffffff;
 }
 
 .patient-card__initials {
@@ -64,9 +64,17 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 14px;
-    min-width: 14px;
+    width: 20px;
+    min-width: 20px;
     color: var(--color-text-muted);
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
+.patient-card__detail-icon img {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
 }
 
 .patient-card__insurance {

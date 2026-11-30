@@ -47,7 +47,7 @@
 
 .timeline-item__marker {
     margin-top: 2px;
-    background-color: var(--color-text-light);
+    background-color: var(--color-primary);
     box-shadow: 0 0 0 4px var(--color-surface);
 }
 
@@ -77,7 +77,8 @@
 .timeline-item__icon {
     margin-top: 0;
     color: var(--color-primary);
-    font-size: 0.64rem;
+    font-size: 1.1rem;
+    line-height: 1;
 }
 
 .timeline-item__content {
@@ -97,10 +98,23 @@
 }
 
 .timeline-item__download {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     flex: 0 0 auto;
-    color: var(--color-primary);
-    font-size: var(--text-xs);
-    font-weight: 700;
+    width: 22px;
+    height: 22px;
+}
+
+.timeline-item__download img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    transition: opacity var(--transition-fast);
+}
+
+.timeline-item__download:hover img {
+    opacity: 0.7;
 }
 
 .notes-panel {
@@ -133,7 +147,7 @@
 
 .notes-panel__input:focus {
     border-color: var(--color-primary);
-    box-shadow: 0 0 0 3px rgba(27, 110, 194, 0.1);
+    box-shadow: 0 0 0 3px rgba(11, 162, 157, 0.15);
     outline: none;
 }
 
