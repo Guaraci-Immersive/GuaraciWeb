@@ -1,7 +1,17 @@
+import { useState } from "react";
 import type { Patient } from "@/features/session/types";
+import { BioDialog } from "./BioDialog";
+import { ClinicalBio } from "./ClinicalBio";
 import "./PatientCard.css";
 
-export function PatientCard({ patient }: { patient: Patient }) {
+interface PatientCardProps {
+  patient: Patient;
+  onSaveBio: (bio: string) => void;
+}
+
+export function PatientCard({ patient, onSaveBio }: PatientCardProps) {
+  const [editing, setEditing] = useState(false);
+
   const details = [
     { icon: <img src="/assets/icons/perfil-cinza.png" alt="" />, text: `${patient.age} anos, ${patient.gender}` },
     { icon: "◷", text: patient.birthDate },
@@ -16,7 +26,7 @@ export function PatientCard({ patient }: { patient: Patient }) {
         <h2 className="card__title" id="patient-data-title">
           Dados do paciente
         </h2>
-        <button type="button" className="card__action">
+        <button type="button" className="card__action" onClick={() => setEditing(true)}>
           Editar
         </button>
       </div>
@@ -42,11 +52,24 @@ export function PatientCard({ patient }: { patient: Patient }) {
         </div>
       </div>
 
+      <ClinicalBio key={patient.bio} bio={patient.bio} />
+
       <div className="patient-card__insurance">
         <InsuranceItem label="Convênio:" value={patient.insurance.provider} />
         <InsuranceItem label="Plano:" value={patient.insurance.plan} />
         <InsuranceItem label="Nº Carteirinha:" value={patient.insurance.cardNumber} />
       </div>
+
+      <BioDialog
+        open={editing}
+        patientName={patient.name}
+        bio={patient.bio}
+        onClose={() => setEditing(false)}
+        onSave={(bio) => {
+          onSaveBio(bio);
+          setEditing(false);
+        }}
+      />
     </section>
   );
 }

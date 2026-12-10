@@ -18,6 +18,8 @@ interface SessionContextValue {
    * esta função. Definir com produto/backend como a sessão passa a ser iniciada.
    */
   joinSession: (patientId: string) => Promise<boolean>;
+  /** Atualiza o resumo clínico (bio) do paciente. Por enquanto só em memória, até existir endpoint. */
+  updatePatientBio: (bio: string) => void;
 }
 
 const SessionContext = createContext<SessionContextValue | null>(null);
@@ -84,6 +86,10 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
+  const updatePatientBio = useCallback((bio: string) => {
+    setPatient((current) => ({ ...current, bio }));
+  }, []);
+
   const resetLive = useCallback(() => {
     live.current?.stop();
     live.current = null;
@@ -124,8 +130,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   );
 
   const value = useMemo(
-    () => ({ patient, headerPatientName, liveActive, stream, joinSession }),
-    [patient, headerPatientName, liveActive, stream, joinSession],
+    () => ({ patient, headerPatientName, liveActive, stream, joinSession, updatePatientBio }),
+    [patient, headerPatientName, liveActive, stream, joinSession, updatePatientBio],
   );
 
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;

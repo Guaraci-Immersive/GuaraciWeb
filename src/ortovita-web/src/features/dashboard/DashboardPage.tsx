@@ -6,13 +6,13 @@ import { PatientCard } from "./components/PatientCard";
 import { useDashboardData } from "./hooks";
 
 export function DashboardPage() {
-  const { patient, liveActive, stream } = useSession();
+  const { patient, liveActive, stream, updatePatientBio } = useSession();
   const { consultations, timeline, notes, addNote } = useDashboardData();
 
   return (
     <div className="dashboard">
       <div className="dashboard__top">
-        <PatientCard patient={patient} />
+        <PatientCard patient={patient} onSaveBio={updatePatientBio} />
         <LiveCard active={liveActive} stream={stream} />
       </div>
 

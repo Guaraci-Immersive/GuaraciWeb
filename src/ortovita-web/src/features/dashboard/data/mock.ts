@@ -14,6 +14,11 @@ export const mockPatient: Patient = {
   phone: "(11) 98765-4321",
   email: "carlos.lima@email.com",
   city: "São Paulo - SP",
+  bio:
+    "Dor lombar mecânica há cerca de 5 semanas, em tratamento fisioterapêutico (3 sessões realizadas). " +
+    "Boa resposta à cinesioterapia e à terapia manual, com redução da dor de 7/10 para 2/10 (EVA). " +
+    "Trabalha sentado por mais de 8 horas por dia; mantém exercícios domiciliares 3x por semana. " +
+    "Retorno previsto para 15/06.",
   insurance: { provider: "Saúde Vida", plan: "Premium", cardNumber: "123456789" },
 };
 

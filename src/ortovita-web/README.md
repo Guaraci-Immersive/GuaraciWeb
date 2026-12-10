@@ -1,4 +1,4 @@
-# Ortovita Telemedicina | Front-end
+# Lapidar Telemedicina — Front-end
 
 React + TypeScript + Vite + React Router + CSS puro.
 Identidade visual: **Espaço Funcional Ortovita**.
@@ -74,3 +74,9 @@ Os registros ficam em memória (`hooks.ts`); ao integrar com a API, trocar só e
 O cabeçalho tem 3 botões de acesso rápido aos jogos (`shared/components/Header/GamesMenu.tsx`).
 Nomes e rotas ficam em `src/features/games/data.ts` (hoje placeholders `/jogos/jogo-1..3`).
 Para apontar para um link externo, troque `to` por `externalUrl` no jogo correspondente.
+
+## Resumo clínico / bio (FRONT-F04)
+Bloco "Resumo clínico" no card "Dados do paciente" (`ClinicalBio.tsx`): limita o texto a 3 linhas (2 em notebooks baixos)
+com "Ver mais/Ver menos", e mostra um aviso discreto quando não há resumo. O botão **Editar** abre um modal para
+editar o resumo (`BioDialog.tsx`); hoje só em memória (`updatePatientBio` no `SessionContext`).
+Pendente com backend/produto: de onde vem o resumo (gerado a partir do histórico ou digitado) e o endpoint para salvá-lo.
