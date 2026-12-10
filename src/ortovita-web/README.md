@@ -17,7 +17,6 @@ npm run build            # tsc + build de produção em /dist
 |---|---|
 | `assets/icons/*.png` | `public/assets/icons/` |
 | `fonts/*` (Nexa, Novecento Sans Wide) | `public/fonts/` |
-| `js/*` (live, WebRTC, etc.) | portar para `src/features/live/` (ver abaixo) |
 
 ## Estrutura (feature-based)
 
@@ -27,7 +26,9 @@ src/
   features/
     dashboard/          DashboardPage, components/, hooks.ts, types/, data/ (mocks)
     session/            SessionContext (paciente atual + "Entrar na sessão")
-    live/services/      signalingClient.ts (SockJS + STOMP)
+    live/services/      LiveSession.ts (WebRTC + SockJS/STOMP), liveApi.ts
+    patients/services/  patientsApi.ts (meus-pacientes, cadastrar)
+    profile/services/   authApi.ts (login)
     agenda/ patients/ records/ profile/ notifications/ games/   (placeholders)
   shared/
     components/         Sidebar, Header, PlaceholderPage
@@ -50,3 +51,19 @@ Para ajustar a paleta ao manual de marca, edite apenas o bloco `--brand-*`.
 - `ortovita-logo.svg`: logo completa, recortada (o original tem margem transparente no canvas 1080×1080).
 - `ortovita-symbol.svg`: só o símbolo; usado quando a sidebar recolhe (≤ 900px).
 - `Espaco_Funcional_Ortovita_logo.svg`: arquivo original, preservado.
+
+## Origem do código portado (js/ da versão HTML)
+| Arquivo antigo | Agora |
+|---|---|
+| `api.js` | `shared/services/http.ts` + `features/*/services/*Api.ts` |
+| `live.js` | `features/live/services/LiveSession.ts` + `LiveCard.tsx` |
+| `session.js`, `main.js` | `features/session/SessionContext.tsx` + `Header.tsx` |
+| `patient.js` | `SessionContext.tsx` (carrega 1º paciente) + `patientsApi.ts` |
+| `profile.js` | `features/profile/data.ts` + `Sidebar.tsx` |
+| `realtime.js` | `features/dashboard/components/ConsultationMonitor.tsx` |
+
+O e-mail do fisioterapeuta vem de `?email=...` na URL (salvo em `localStorage` como `fisioEmail`), como antes.
+
+## Documentação técnica
+
+- [Arquitetura Front-end](docs/frontend-architecture.md)

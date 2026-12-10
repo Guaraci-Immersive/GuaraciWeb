@@ -1,14 +1,13 @@
-import { useState, type FormEvent } from "react";
+import type { FormEvent } from "react";
 import { useSession } from "@/features/session/SessionContext";
 import "./Header.css";
 
 export function Header() {
-  const { patient, status, joinSession } = useSession();
-  const [patientId, setPatientId] = useState("");
+  const { headerPatientName, patientId, setPatientId, status, busy, joinSession } = useSession();
 
   function handleSubmit(event: FormEvent) {
     event.preventDefault();
-    void joinSession(patientId);
+    void joinSession();
   }
 
   return (
@@ -16,7 +15,7 @@ export function Header() {
       <div className="header__patient">
         <span className="header__patient-label">Paciente:</span>
         <strong className="header__patient-name" id="current-patient-name">
-          {patient.name}
+          {headerPatientName}
         </strong>
       </div>
 
@@ -37,7 +36,7 @@ export function Header() {
           onChange={(event) => setPatientId(event.target.value)}
         />
 
-        <button type="submit" className="session-form__button">
+        <button type="submit" className="session-form__button" disabled={busy}>
           Entrar na sessão
         </button>
 
