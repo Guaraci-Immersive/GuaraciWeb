@@ -1,3 +1,4 @@
+import { Icon } from "@/shared/components/Icon/Icon";
 import { useSession } from "@/features/session/SessionContext";
 import { GamesMenu } from "./GamesMenu";
 import "./Header.css";
@@ -18,7 +19,7 @@ export function Header() {
 
       <div className="header__actions">
         <button type="button" className="header__action" aria-label="Notificações">
-          <img src="/assets/icons/notificacao.png" alt="" aria-hidden="true" />
+          <Icon name="bell" size={22} />
         </button>
       </div>
     </header>

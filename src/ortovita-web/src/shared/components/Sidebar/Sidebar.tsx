@@ -1,12 +1,13 @@
 import { NavLink } from "react-router-dom";
 import { doctorProfile } from "@/features/profile/data";
+import { Icon, type IconName } from "@/shared/components/Icon/Icon";
 import { brand } from "@/shared/config/brand";
 import "./Sidebar.css";
 
 interface NavItem {
   to: string;
   label: string;
-  icon: string;
+  icon: IconName;
   end?: boolean;
 }
 
@@ -15,29 +16,27 @@ interface NavGroup {
   items: NavItem[];
 }
 
-const icon = (name: string) => `/assets/icons/${name}.png`;
-
 const navigation: NavGroup[] = [
-  { items: [{ to: "/", label: "Dashboard", icon: icon("casa-ativo"), end: true }] },
+  { items: [{ to: "/", label: "Dashboard", icon: "home", end: true }] },
   {
     title: "CONSULTAS",
     items: [
-      { to: "/agenda", label: "Agenda", icon: icon("calendario-branco") },
-      { to: "/historico", label: "Histórico", icon: icon("lista-branco") },
+      { to: "/agenda", label: "Agenda", icon: "calendar" },
+      { to: "/historico", label: "Histórico", icon: "list" },
     ],
   },
   {
     title: "PACIENTES",
     items: [
-      { to: "/pacientes", label: "Meus Pacientes", icon: icon("meus-pacientes"), end: true },
-      { to: "/pacientes/novo", label: "Adicionar Paciente", icon: icon("paciente-add") },
+      { to: "/pacientes", label: "Meus Pacientes", icon: "users", end: true },
+      { to: "/pacientes/novo", label: "Adicionar Paciente", icon: "user-plus" },
     ],
   },
   {
     title: "CONFIGURAÇÕES",
     items: [
-      { to: "/perfil", label: "Perfil", icon: icon("do-utilizador-branco") },
-      { to: "/notificacoes", label: "Notificações", icon: icon("notificacao-branco") },
+      { to: "/perfil", label: "Perfil", icon: "user" },
+      { to: "/notificacoes", label: "Notificações", icon: "bell" },
     ],
   },
 ];
@@ -69,7 +68,7 @@ export function Sidebar() {
                   className={({ isActive }) => `navigation__item${isActive ? " navigation__item--active" : ""}`}
                 >
                   <span className="navigation__icon" aria-hidden="true">
-                    <img src={item.icon} alt="" />
+                    <Icon name={item.icon} size={20} />
                   </span>
                   <span className="navigation__label">{item.label}</span>
                 </NavLink>
@@ -91,7 +90,7 @@ export function Sidebar() {
         <section className="doctor-profile" aria-label="Perfil do médico">
           <div className="doctor-profile__main">
             <div className="doctor-profile__avatar" aria-label="Ícone do perfil do médico">
-              <img src="/assets/icons/do-utilizador-branco.png" alt="" aria-hidden="true" />
+              <Icon name="user" size={22} />
             </div>
 
             <div className="doctor-profile__information">
