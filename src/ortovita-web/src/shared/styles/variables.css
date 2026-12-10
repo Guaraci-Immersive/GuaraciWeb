@@ -1,0 +1,124 @@
+/* ==========================================================
+   VARIÁVEIS / TEMA
+   Única fonte de verdade das cores e tokens do sistema.
+   Identidade visual: Espaço Funcional Ortovita.
+
+   Para trocar de marca ou ajustar a paleta, altere SOMENTE
+   o bloco "PALETA DA MARCA". Todo o restante do CSS consome
+   os tokens semânticos (--color-*) definidos mais abaixo.
+========================================================== */
+
+:root {
+    /* ------------------------------------------------------
+       PALETA DA MARCA (valores extraídos da logo oficial)
+    ------------------------------------------------------ */
+    --brand-lime: #9AC31C;
+    --brand-green: #52B47B;
+    --brand-cyan: #1AAFC0;
+    --brand-gray: #575757;
+
+    /* Variações escurecidas das cores da marca.
+       Usadas onde há texto branco sobre a cor (botões, sidebar):
+       as cores originais, sozinhas, não atingem contraste AA (4.5:1). */
+    --brand-green-dark: #2A7F52;   /* 4.9:1 com branco */
+    --brand-green-darker: #1F6642;
+    --brand-cyan-dark: #0C7C8A;    /* 4.9:1 com branco */
+    --brand-cyan-darker: #096470;
+
+    /* Tons claros (fundos, pílulas, bordas) */
+    --brand-cyan-tint: #D5EFF2;
+    --brand-green-tint: #E1F2E8;
+
+    /* ------------------------------------------------------
+       TOKENS SEMÂNTICOS (use estes nos componentes)
+    ------------------------------------------------------ */
+
+    /* Ação primária: botões, avatares, ícones, marcadores */
+    --color-primary: var(--brand-cyan-dark);
+    --color-primary-dark: var(--brand-cyan-darker);   /* hover */
+    --color-primary-light: var(--brand-cyan-tint);    /* fundos / pílulas */
+    --color-primary-ring: rgba(26, 175, 192, 0.2);    /* anel de foco em inputs */
+    --color-focus-ring: rgba(26, 175, 192, 0.45);     /* outline de foco (teclado) */
+
+    --color-secondary: var(--brand-gray);
+
+    /* Links e botões em texto ("Editar", "Ver todas") */
+    --color-link: var(--brand-cyan-dark);
+    --color-link-dark: var(--brand-cyan-darker);
+
+    /* Destaque (reservado para o CTA principal, não usado no momento) */
+    --color-accent: var(--brand-lime);
+    --color-accent-dark: #86AB14;
+    --color-on-accent: #26360A;
+
+    /* Estados */
+    --color-success: var(--brand-green);
+    --color-success-light: var(--brand-green-tint);
+    --color-success-text: var(--brand-green-darker);
+    --color-online: var(--brand-lime);
+
+    --color-danger: #e55353;
+    --color-danger-text: #C0392B;
+    --color-warning: #f3a847;
+
+    /* Fundo */
+    --color-background: #EEF6F4;
+    --color-surface: #FFFFFF;
+    --color-surface-soft: #F6FAF9;
+
+    /* Sidebar: degradê verde → ciano da marca */
+    --color-sidebar: var(--brand-green-dark);          /* topo */
+    --color-sidebar-dark: var(--brand-cyan-dark);      /* base */
+    --color-sidebar-hover: rgba(255, 255, 255, 0.16);
+    --color-sidebar-active: #FFFFFF;
+    --color-sidebar-active-text: var(--brand-cyan-darker);
+
+    /* Tipografia (cinza da marca como base) */
+    --color-text: #2E3436;
+    --color-text-secondary: var(--brand-gray);
+    --color-text-muted: #6B7476;
+    --color-text-light: #6B7476;
+
+    /* Bordas */
+    --color-border: #C9DDD8;
+    --color-border-light: #DCEBE7;
+
+    /* Fontes */
+    --font-heading: "Novecento Sans Wide", "Nexa", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-body: "Nexa", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+    /* Tamanhos de texto */
+    --text-xs: 0.8125rem; /* 13px */
+    --text-sm: 0.875rem; /* 14px */
+    --text-md: 1rem; /* 16px */
+    --text-lg: 1.25rem; /* 20px */
+
+    /* Sombras */
+    --shadow-card: 0 4px 20px rgba(46, 52, 54, 0.06);
+    --shadow-hover: 0 8px 28px rgba(46, 52, 54, 0.1);
+
+    /* Border radius */
+    --radius-xs: 6px;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
+
+    /* Espaçamentos */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-7: 28px;
+    --space-8: 32px;
+
+    /* Layout */
+    --sidebar-width: 248px;
+    --header-height: 82px;
+
+    /* Transições */
+    --transition-fast: 150ms ease;
+    --transition-normal: 220ms ease;
+}

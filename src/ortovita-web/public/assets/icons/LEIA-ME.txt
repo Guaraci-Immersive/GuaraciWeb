@@ -1,0 +1,1 @@
+Copie aqui os PNGs de assets/icons da versão anterior (casa-ativo.png, calendario-branco.png, ...). Mantenha os mesmos nomes.
