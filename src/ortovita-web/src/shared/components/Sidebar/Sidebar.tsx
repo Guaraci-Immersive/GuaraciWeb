@@ -1,4 +1,5 @@
 import { NavLink } from "react-router-dom";
+import { doctorProfile } from "@/features/profile/data";
 import { brand } from "@/shared/config/brand";
 import "./Sidebar.css";
 
@@ -97,17 +98,22 @@ export function Sidebar() {
             </div>
 
             <div className="doctor-profile__information">
-              <strong className="doctor-profile__name">Dr. Rafael Souza</strong>
-              <span className="doctor-profile__crm">CRM 12345/SP</span>
+              <strong className="doctor-profile__name">{doctorProfile.name}</strong>
+              <span className="doctor-profile__crm">{doctorProfile.crm}</span>
             </div>
           </div>
 
           <div className="doctor-profile__status">
             <span className="status-indicator status-indicator--online" aria-hidden="true"></span>
-            <span>Online</span>
+            <span>{doctorProfile.status}</span>
           </div>
 
-          <button type="button" className="doctor-profile__edit" aria-label="Editar perfil">
+          <button
+            type="button"
+            className="doctor-profile__edit"
+            aria-label="Editar perfil"
+            onClick={() => console.log("Perfil selecionado para edição:", doctorProfile)}
+          >
             <span aria-hidden="true">↗</span>
             <span>Editar perfil</span>
           </button>

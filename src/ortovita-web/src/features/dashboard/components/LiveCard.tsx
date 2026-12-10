@@ -2,16 +2,25 @@ import { useEffect, useRef } from "react";
 import "./LiveCard.css";
 
 interface LiveCardProps {
-  /** Stream remoto (WebRTC). Sem stream, exibe o estado offline. */
+  /** Há uma sessão em andamento: mostra o vídeo (preto até o stream chegar). */
+  active?: boolean;
+  /** Stream remoto (WebRTC). */
   stream?: MediaStream | null;
 }
 
-export function LiveCard({ stream = null }: LiveCardProps) {
+export function LiveCard({ active = false, stream = null }: LiveCardProps) {
+  const showVideo = active || stream !== null;
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
-    if (videoRef.current) videoRef.current.srcObject = stream;
-  }, [stream]);
+    const video = videoRef.current;
+    if (!video) return;
+
+    video.srcObject = stream;
+    if (stream) {
+      video.play().catch((error) => console.warn("Não foi possível iniciar o vídeo automaticamente:", error));
+    }
+  }, [stream, showVideo]);
 
   return (
     <section className="card live-card" aria-labelledby="live-title">
@@ -25,11 +34,11 @@ export function LiveCard({ stream = null }: LiveCardProps) {
       </div>
 
       <div
-        className={`live-card__screen${stream ? " live-card__screen--connected" : ""}`}
+        className={`live-card__screen${showVideo ? " live-card__screen--connected" : ""}`}
         id="live-screen"
         aria-label="Área de transmissão da consulta"
       >
-        {stream ? (
+        {showVideo ? (
           <video ref={videoRef} className="live-card__video" autoPlay playsInline />
         ) : (
           <div className="live-card__offline">

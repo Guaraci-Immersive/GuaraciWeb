@@ -10,16 +10,21 @@ export class HttpError extends Error {
   }
 }
 
-/** Wrapper fino sobre a Fetch API, tipado e com a URL base da API. */
-export async function http<T>(path: string, init?: RequestInit): Promise<T> {
+/**
+ * Wrapper sobre a Fetch API (portado de js/api.js).
+ * Responde JSON quando o content-type for JSON; caso contrário, texto.
+ */
+export async function http<T>(path: string, init: RequestInit = {}): Promise<T> {
   const response = await fetch(`${env.apiUrl}${path}`, {
-    headers: { "Content-Type": "application/json", ...init?.headers },
     ...init,
+    headers: { "Content-Type": "application/json", ...init.headers },
   });
 
   if (!response.ok) {
-    throw new HttpError(response.status, response.statusText);
+    const body = await response.text().catch(() => "");
+    throw new HttpError(response.status, body || `Erro HTTP: ${response.status}`);
   }
 
-  return (await response.json()) as T;
+  const contentType = response.headers.get("content-type") ?? "";
+  return (contentType.includes("application/json") ? response.json() : response.text()) as Promise<T>;
 }
