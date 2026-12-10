@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { Patient } from "@/features/session/types";
+import { Icon } from "@/shared/components/Icon/Icon";
 import { BioDialog } from "./BioDialog";
 import { ClinicalBio } from "./ClinicalBio";
 import "./PatientCard.css";
@@ -13,7 +14,7 @@ export function PatientCard({ patient, onSaveBio }: PatientCardProps) {
   const [editing, setEditing] = useState(false);
 
   const details = [
-    { icon: <img src="/assets/icons/perfil-cinza.png" alt="" />, text: `${patient.age} anos, ${patient.gender}` },
+    { icon: <Icon name="user" size={16} />, text: `${patient.age} anos, ${patient.gender}` },
     { icon: "◷", text: patient.birthDate },
     { icon: "☎", text: patient.phone },
     { icon: "✉", text: patient.email },

@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { Icon } from "@/shared/components/Icon/Icon";
 import type { Note, TimelineEvent } from "../types";
 import "./ConsultationMonitor.css";
 
@@ -54,7 +55,7 @@ function RealtimePanel({ timeline }: { timeline: TimelineEvent[] }) {
 
               {event.downloadable && (
                 <button type="button" className="timeline-item__download" aria-label={`Baixar ${event.highlight}`}>
-                  <img src="/assets/icons/download-cinza.png" alt="" />
+                  <Icon name="download" size={18} />
                 </button>
               )}
             </div>
