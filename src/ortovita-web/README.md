@@ -63,3 +63,7 @@ Para ajustar a paleta ao manual de marca, edite apenas o bloco `--brand-*`.
 | `realtime.js` | `features/dashboard/components/ConsultationMonitor.tsx` |
 
 O e-mail do fisioterapeuta vem de `?email=...` na URL (salvo em `localStorage` como `fisioEmail`), como antes.
+
+## Documentação técnica
+
+- [Arquitetura Front-end](docs/frontend-architecture.md)
