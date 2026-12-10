@@ -8,8 +8,6 @@ interface NavItem {
   label: string;
   icon: string;
   end?: boolean;
-  /** Atalho que aponta para a mesma rota de outro item: nunca fica marcado como ativo. */
-  neverActive?: boolean;
 }
 
 interface NavGroup {
@@ -26,7 +24,6 @@ const navigation: NavGroup[] = [
     items: [
       { to: "/agenda", label: "Agenda", icon: icon("calendario-branco") },
       { to: "/historico", label: "Histórico", icon: icon("lista-branco") },
-      { to: "/pacientes", label: "Pacientes", icon: icon("perfil-branco"), end: true, neverActive: true },
     ],
   },
   {
@@ -69,7 +66,7 @@ export function Sidebar() {
                   key={`${group.title}-${item.label}`}
                   to={item.to}
                   end={item.end}
-                  className={({ isActive }) => `navigation__item${isActive && !item.neverActive ? " navigation__item--active" : ""}`}
+                  className={({ isActive }) => `navigation__item${isActive ? " navigation__item--active" : ""}`}
                 >
                   <span className="navigation__icon" aria-hidden="true">
                     <img src={item.icon} alt="" />

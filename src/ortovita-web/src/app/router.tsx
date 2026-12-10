@@ -21,6 +21,7 @@ export const router = createBrowserRouter([
       { path: "/perfil", element: <ProfilePage /> },
       { path: "/notificacoes", element: <NotificationsPage /> },
       { path: "/jogos", element: <GamesPage /> },
+      { path: "/jogos/:gameId", element: <GamesPage /> },
     ],
   },
 ]);

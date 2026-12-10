@@ -2,24 +2,22 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { mockPatient } from "@/features/dashboard/data/mock";
 import { LiveSession } from "@/features/live/services/LiveSession";
 import { getPatientsByPhysio } from "@/features/patients/services/patientsApi";
-import type { Patient, SessionStatus } from "./types";
-
-const ERROR_TIMEOUT_MS = 5000;
-const IDLE: SessionStatus = { kind: "idle", message: "" };
+import type { Patient } from "./types";
 
 interface SessionContextValue {
   /** Paciente exibido no card "Dados do paciente". */
   patient: Patient;
   /** Texto do header (nome, ou aviso de carregamento/erro). */
   headerPatientName: string;
-  patientId: string;
-  setPatientId: (value: string) => void;
-  status: SessionStatus;
-  busy: boolean;
   /** true enquanto há uma sessão de transmissão em andamento. */
   liveActive: boolean;
   stream: MediaStream | null;
-  joinSession: () => Promise<void>;
+  /**
+   * Inicia a transmissão do paciente (WebRTC + sinalização). Retorna false se falhar.
+   * FRONT-03: o campo "ID do Paciente" saiu do cabeçalho, então hoje nenhuma tela chama
+   * esta função. Definir com produto/backend como a sessão passa a ser iniciada.
+   */
+  joinSession: (patientId: string) => Promise<boolean>;
 }
 
 const SessionContext = createContext<SessionContextValue | null>(null);
@@ -47,39 +45,10 @@ function resolvePhysioEmail(): string | null {
 export function SessionProvider({ children }: { children: ReactNode }) {
   const [patient, setPatient] = useState<Patient>(mockPatient);
   const [headerPatientName, setHeaderPatientName] = useState(mockPatient.name);
-  const [patientId, setPatientIdState] = useState("");
-  const [status, setStatus] = useState<SessionStatus>(IDLE);
-  const [busy, setBusy] = useState(false);
   const [liveActive, setLiveActive] = useState(false);
   const [stream, setStream] = useState<MediaStream | null>(null);
 
-  const statusTimer = useRef<number | undefined>(undefined);
   const live = useRef<LiveSession | null>(null);
-
-  const showStatus = useCallback((message: string, isError = false) => {
-    window.clearTimeout(statusTimer.current);
-
-    if (!message) {
-      setStatus(IDLE);
-      return;
-    }
-
-    setStatus({ kind: isError ? "error" : "info", message });
-
-    // Erros somem sozinhos para não poluir o header
-    if (isError) {
-      statusTimer.current = window.setTimeout(() => setStatus(IDLE), ERROR_TIMEOUT_MS);
-    }
-  }, []);
-
-  /** Só aceita dígitos; ao digitar, a mensagem anterior deixa de fazer sentido. */
-  const setPatientId = useCallback(
-    (value: string) => {
-      setPatientIdState(value.replace(/\D/g, ""));
-      showStatus("");
-    },
-    [showStatus],
-  );
 
   // Carrega o primeiro paciente do fisioterapeuta (js/patient.js)
   useEffect(() => {
@@ -103,7 +72,6 @@ export function SessionProvider({ children }: { children: ReactNode }) {
 
         setHeaderPatientName(name);
         setPatient({ ...mockPatient, name, initials: getInitials(name), id: id !== undefined ? String(id) : mockPatient.id });
-        if (id !== undefined) setPatientIdState(String(id));
       })
       .catch((error) => {
         if (cancelled) return;
@@ -126,43 +94,38 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   // Encerra a transmissão ao sair da aplicação
   useEffect(() => () => live.current?.stop(), []);
 
-  const joinSession = useCallback(async () => {
-    const id = patientId.trim();
+  const joinSession = useCallback(
+    async (patientId: string) => {
+      const id = patientId.trim();
+      if (!id) return false;
 
-    if (!id) {
-      showStatus("Informe o ID do paciente.", true);
-      return;
-    }
-
-    resetLive();
-    setBusy(true);
-    showStatus("Iniciando transmissão...");
-    setLiveActive(true);
-
-    const session = new LiveSession(id, {
-      onStream: setStream,
-      onClosed: () => {
-        if (live.current === session) resetLive();
-      },
-    });
-    live.current = session;
-
-    try {
-      const transmission = await session.start();
-      showStatus("Sessão iniciada. Aguardando conexão do dispositivo.");
-      console.log("Tópico de sinalização:", transmission.topicoSignaling);
-    } catch (error) {
       resetLive();
-      showStatus("Não foi possível iniciar a sessão. Verifique o ID e a API.", true);
-      console.error("Não foi possível iniciar a transmissão:", error);
-    } finally {
-      setBusy(false);
-    }
-  }, [patientId, resetLive, showStatus]);
+      setLiveActive(true);
+
+      const session = new LiveSession(id, {
+        onStream: setStream,
+        onClosed: () => {
+          if (live.current === session) resetLive();
+        },
+      });
+      live.current = session;
+
+      try {
+        const transmission = await session.start();
+        console.log("Tópico de sinalização:", transmission.topicoSignaling);
+        return true;
+      } catch (error) {
+        resetLive();
+        console.error("Não foi possível iniciar a transmissão:", error);
+        return false;
+      }
+    },
+    [resetLive],
+  );
 
   const value = useMemo(
-    () => ({ patient, headerPatientName, patientId, setPatientId, status, busy, liveActive, stream, joinSession }),
-    [patient, headerPatientName, patientId, setPatientId, status, busy, liveActive, stream, joinSession],
+    () => ({ patient, headerPatientName, liveActive, stream, joinSession }),
+    [patient, headerPatientName, liveActive, stream, joinSession],
   );
 
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;
