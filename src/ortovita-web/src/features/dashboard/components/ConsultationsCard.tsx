@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import type { Consultation } from "../types";
 import "./ConsultationsCard.css";
 
@@ -8,9 +9,9 @@ export function ConsultationsCard({ consultations }: { consultations: Consultati
         <h2 className="card__title" id="consultations-title">
           Últimas consultas
         </h2>
-        <button type="button" className="card__action">
+        <Link to="/historico" className="card__action">
           Ver todas
-        </button>
+        </Link>
       </div>
 
       <div className="consultations-list" id="consultations-list">

@@ -1,4 +1,4 @@
-# # Ortovita Telemedicina | Front-end
+# Ortovita Telemedicina | Front-end
 
 React + TypeScript + Vite + React Router + CSS puro.
 Identidade visual: **Espaço Funcional Ortovita**.
@@ -64,6 +64,8 @@ Para ajustar a paleta ao manual de marca, edite apenas o bloco `--brand-*`.
 
 O e-mail do fisioterapeuta vem de `?email=...` na URL (salvo em `localStorage` como `fisioEmail`), como antes.
 
-## Documentação técnica
-
-- [Arquitetura Front-end](docs/frontend-architecture.md)
+## Prontuário e evolução (FRONT-F05)
+Tela `/historico` (menu Histórico; também aberta pelo "Ver todas" do dashboard) em `src/features/records/`.
+Os campos da ficha (data/hora, queixa atual, conduta aplicada, evolução observada, observações, anexos) são uma
+**proposta inicial**: validar com backend/produto a ficha oficial e ajustar `types.ts` e `components/EvolutionDialog.tsx`.
+Os registros ficam em memória (`hooks.ts`); ao integrar com a API, trocar só esse arquivo.
