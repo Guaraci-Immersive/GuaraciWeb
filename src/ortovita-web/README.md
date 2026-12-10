@@ -69,3 +69,8 @@ Tela `/historico` (menu Histórico; também aberta pelo "Ver todas" do dashboard
 Os campos da ficha (data/hora, queixa atual, conduta aplicada, evolução observada, observações, anexos) são uma
 **proposta inicial**: validar com backend/produto a ficha oficial e ajustar `types.ts` e `components/EvolutionDialog.tsx`.
 Os registros ficam em memória (`hooks.ts`); ao integrar com a API, trocar só esse arquivo.
+
+## Menu de jogos (FRONT-03)
+O cabeçalho tem 3 botões de acesso rápido aos jogos (`shared/components/Header/GamesMenu.tsx`).
+Nomes e rotas ficam em `src/features/games/data.ts` (hoje placeholders `/jogos/jogo-1..3`).
+Para apontar para um link externo, troque `to` por `externalUrl` no jogo correspondente.

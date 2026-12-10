@@ -47,7 +47,7 @@ export function LiveCard({ active = false, stream = null }: LiveCardProps) {
             </div>
             <h3 className="live-card__offline-title">Sessão offline</h3>
             <p className="live-card__offline-description">
-              Insira o ID do paciente e entre na sessão para iniciar o atendimento.
+              Aguardando o paciente. A transmissão aparece aqui assim que o dispositivo se conectar.
             </p>
           </div>
         )}

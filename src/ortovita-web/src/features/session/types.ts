@@ -10,8 +10,3 @@ export interface Patient {
   city: string;
   insurance: { provider: string; plan: string; cardNumber: string };
 }
-
-export type SessionStatus =
-  | { kind: "idle"; message: "" }
-  | { kind: "info"; message: string }
-  | { kind: "error"; message: string };
