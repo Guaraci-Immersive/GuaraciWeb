@@ -52,12 +52,12 @@
 .dashboard {
     display: grid;
     grid-template-columns:
-        minmax(360px, 0.92fr)
-        minmax(600px, 1.75fr);
+        minmax(400px, 1.15fr)
+        minmax(520px, 1.6fr);
     grid-template-rows:
-        minmax(0, 1.05fr)
-        minmax(0, 0.72fr)
-        minmax(0, 1fr);
+        minmax(0, 1.6fr)
+        minmax(0, 0.55fr)
+        minmax(0, 0.9fr);
     grid-template-areas:
         "patient live"
         "consultations live"
@@ -150,9 +150,9 @@
 @media (min-width: 1201px) {
     .dashboard {
         grid-template-rows:
-            minmax(0, 1.05fr)
-            minmax(0, 0.72fr)
-            minmax(0, 1fr);
+            minmax(0, 1.6fr)
+            minmax(0, 0.55fr)
+            minmax(0, 0.9fr);
     }
 }
 

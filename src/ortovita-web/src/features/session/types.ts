@@ -8,5 +8,7 @@ export interface Patient {
   phone: string;
   email: string;
   city: string;
+  /** Resumo clínico (bio). Vazio quando o paciente ainda não tem histórico/resumo. */
+  bio: string;
   insurance: { provider: string; plan: string; cardNumber: string };
 }

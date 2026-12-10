@@ -4,7 +4,12 @@
 
 .patient-card {
     min-width: 0;
-    padding: 24px;
+    padding: 20px 24px;
+}
+
+/* Card denso: menos espaço entre cabeçalho e conteúdo para caber a bio */
+.patient-card .card__header {
+    margin-bottom: 16px;
 }
 
 .patient-card__body {
@@ -36,7 +41,7 @@
 }
 
 .patient-card__name {
-    margin-bottom: 10px;
+    margin-bottom: 6px;
     color: var(--color-text);
     font-family: var(--font-heading);
     font-size: var(--text-lg);
@@ -47,7 +52,7 @@
 .patient-card__details {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px 18px;
+    gap: 6px 18px;
 }
 
 .patient-card__detail {
@@ -81,8 +86,8 @@
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 12px;
-    margin-top: 20px;
-    padding-top: 18px;
+    margin-top: 14px;
+    padding-top: 14px;
     border-top: 1px solid var(--color-border-light);
 }
 
@@ -122,4 +127,212 @@
     .patient-card__insurance {
         grid-template-columns: 1fr;
     }
+}
+/* ==========================================================
+   RESUMO CLÍNICO (BIO)
+========================================================== */
+
+.patient-bio {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--color-border-light);
+}
+
+.patient-bio__title {
+    margin-bottom: 6px;
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+    font-weight: 600;
+}
+
+.patient-bio__text {
+    display: -webkit-box;
+    overflow: hidden;
+    color: var(--color-text);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+}
+
+.patient-bio__text--expanded {
+    display: block;
+}
+
+/* Notebooks com pouca altura: resumo em 2 linhas (o "Ver mais" mostra o resto) */
+@media (min-width: 1201px) and (max-height: 820px) {
+    .patient-bio__text:not(.patient-bio__text--expanded) {
+        -webkit-line-clamp: 2;
+    }
+}
+
+.patient-bio__toggle {
+    margin-top: 4px;
+    color: var(--color-link);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    transition: color var(--transition-fast);
+}
+
+.patient-bio__toggle:hover {
+    color: var(--color-link-dark);
+}
+
+.patient-bio__empty {
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+    line-height: 1.5;
+}
+
+/* Modal de edição do resumo ---------------------------------- */
+
+.bio-dialog {
+    width: min(560px, calc(100vw - 32px));
+    max-height: calc(100vh - 32px);
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    box-shadow: var(--shadow-hover);
+    overflow: hidden;
+}
+
+.bio-dialog::backdrop {
+    background-color: rgba(46, 52, 54, 0.5);
+}
+
+.bio-form {
+    display: flex;
+    max-height: calc(100vh - 32px);
+    flex-direction: column;
+}
+
+.bio-form__header,
+.bio-form__footer {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    padding: 18px 24px;
+}
+
+.bio-form__header {
+    justify-content: space-between;
+    border-bottom: 1px solid var(--color-border-light);
+}
+
+.bio-form__footer {
+    justify-content: flex-end;
+    gap: 10px;
+    border-top: 1px solid var(--color-border-light);
+}
+
+.bio-form__title {
+    font-family: var(--font-heading);
+    font-size: var(--text-md);
+    font-weight: 600;
+}
+
+.bio-form__close {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    color: var(--color-text-muted);
+    font-size: 1.5rem;
+    line-height: 1;
+    transition: background-color var(--transition-fast);
+}
+
+.bio-form__close:hover {
+    background-color: var(--color-primary-light);
+    color: var(--color-primary);
+}
+
+.bio-form__body {
+    display: flex;
+    min-height: 0;
+    flex-direction: column;
+    gap: 6px;
+    padding: 20px 24px;
+    overflow-y: auto;
+}
+
+.bio-form__patient {
+    margin-bottom: 8px;
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+}
+
+.bio-form__patient strong {
+    color: var(--color-text);
+}
+
+.bio-form__label {
+    color: var(--color-text);
+    font-size: var(--text-xs);
+    font-weight: 700;
+}
+
+.bio-form__textarea {
+    width: 100%;
+    min-height: 140px;
+    padding: 9px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface-soft);
+    color: var(--color-text);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    resize: vertical;
+    transition:
+        border-color var(--transition-fast),
+        box-shadow var(--transition-fast);
+}
+
+.bio-form__textarea:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-primary-ring);
+    outline: none;
+}
+
+.bio-form__counter {
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.bio-form__hint {
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+}
+
+.bio-form__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 38px;
+    padding: 0 16px;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-primary);
+    color: #ffffff;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    transition: background-color var(--transition-fast);
+}
+
+.bio-form__button:hover {
+    background-color: var(--color-primary-dark);
+}
+
+.bio-form__button--secondary {
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    color: var(--color-text-secondary);
+}
+
+.bio-form__button--secondary:hover {
+    background-color: var(--color-surface-soft);
 }
