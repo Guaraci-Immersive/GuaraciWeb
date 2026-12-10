@@ -1,4 +1,4 @@
-# Lapidar Telemedicina — Front-end
+# # Ortovita Telemedicina | Front-end
 
 React + TypeScript + Vite + React Router + CSS puro.
 Identidade visual: **Espaço Funcional Ortovita**.
