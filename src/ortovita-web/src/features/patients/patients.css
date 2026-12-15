@@ -1,0 +1,333 @@
+/* ==========================================================
+   PACIENTES (listagem e cadastro)
+========================================================== */
+
+.patients-page {
+    height: calc(100vh - var(--header-height));
+    padding: 20px 28px 22px;
+    overflow-y: auto;
+}
+
+.patients {
+    padding: 24px;
+}
+
+.patients__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-bottom: 20px;
+}
+
+.patients__count {
+    margin-top: 4px;
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+}
+
+.patients__notice {
+    margin-bottom: 16px;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-success-light);
+    color: var(--color-success-text);
+    font-size: var(--text-sm);
+}
+
+/* Botões */
+
+.patients__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    padding: 0 14px;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-primary);
+    color: #ffffff;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    white-space: nowrap;
+    transition:
+        background-color var(--transition-fast),
+        transform var(--transition-fast);
+}
+
+.patients__button:hover {
+    background-color: var(--color-primary-dark);
+}
+
+.patients__button:active {
+    transform: translateY(1px);
+}
+
+.patients__button--secondary {
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    color: var(--color-text-secondary);
+}
+
+.patients__button--secondary:hover {
+    background-color: var(--color-surface-soft);
+}
+
+.patients__link {
+    color: var(--color-link);
+    font-weight: 700;
+}
+
+/* Busca */
+
+.patients__search {
+    margin-bottom: 14px;
+}
+
+.patients__search-input {
+    width: 100%;
+    max-width: 460px;
+    height: 40px;
+    padding: 0 14px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface-soft);
+    color: var(--color-text);
+    font-size: var(--text-sm);
+    transition:
+        border-color var(--transition-fast),
+        box-shadow var(--transition-fast);
+}
+
+.patients__search-input:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-primary-ring);
+    outline: none;
+}
+
+.patients__empty {
+    padding: 28px 0;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    text-align: center;
+}
+
+/* Lista */
+
+.patient-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.patient-row {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1.2fr) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 8px;
+    border-bottom: 1px solid var(--color-border-light);
+}
+
+.patient-row:last-child {
+    border-bottom: 0;
+}
+
+.patient-row--new {
+    border-radius: var(--radius-sm);
+    background-color: var(--color-success-light);
+}
+
+.patient-row__avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+    color: #ffffff;
+    font-size: var(--text-xs);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+}
+
+.patient-row__main,
+.patient-row__contact {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 2px;
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+}
+
+.patient-row__name {
+    overflow: hidden;
+    color: var(--color-text);
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.patient-row__meta {
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+}
+
+.patient-row__badge {
+    margin-left: 8px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background-color: var(--color-success);
+    color: #ffffff;
+    font-size: 0.7rem;
+    vertical-align: middle;
+}
+
+.patient-row__actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* Formulário */
+
+.patient-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.patient-form__group {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 20px;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+}
+
+.patient-form__legend {
+    grid-column: 1 / -1;
+    margin-bottom: 2px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--color-border-light);
+    color: var(--color-text);
+    font-family: var(--font-heading);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    width: 100%;
+}
+
+.patient-form__field {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.patient-form__field--wide {
+    grid-column: 1 / -1;
+}
+
+.patient-form__label {
+    color: var(--color-text);
+    font-size: var(--text-xs);
+    font-weight: 700;
+}
+
+.patient-form__required {
+    color: var(--color-danger-text);
+}
+
+.patient-form__optional {
+    color: var(--color-text-muted);
+    font-weight: 400;
+}
+
+.patient-form__control {
+    width: 100%;
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface-soft);
+    color: var(--color-text);
+    font-size: var(--text-sm);
+    transition:
+        border-color var(--transition-fast),
+        box-shadow var(--transition-fast);
+}
+
+.patient-form__control--textarea {
+    height: auto;
+    min-height: 90px;
+    padding: 9px 12px;
+    line-height: 1.5;
+    resize: vertical;
+}
+
+.patient-form__control:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-primary-ring);
+    outline: none;
+}
+
+.patient-form__control[aria-invalid="true"] {
+    border-color: var(--color-danger);
+}
+
+.patient-form__error {
+    color: var(--color-danger-text);
+    font-size: var(--text-xs);
+    font-weight: 600;
+}
+
+.patient-form__hint {
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+}
+
+.patient-form__footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-top: 6px;
+}
+
+@media (max-width: 1200px) {
+    .patients-page {
+        height: auto;
+    }
+}
+
+@media (max-width: 900px) {
+    .patient-row {
+        grid-template-columns: 44px minmax(0, 1fr);
+    }
+
+    .patient-row__contact,
+    .patient-row__actions {
+        grid-column: 2;
+    }
+}
+
+@media (max-width: 680px) {
+    .patients-page {
+        padding: 16px;
+    }
+
+    .patients__header {
+        flex-direction: column;
+    }
+
+    .patient-form__group {
+        grid-template-columns: 1fr;
+    }
+
+    .patient-form__footer {
+        flex-direction: column-reverse;
+    }
+
+    .patient-form__footer .patients__button {
+        width: 100%;
+    }
+}

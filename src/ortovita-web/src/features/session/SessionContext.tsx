@@ -20,6 +20,8 @@ interface SessionContextValue {
   joinSession: (patientId: string) => Promise<boolean>;
   /** Atualiza o resumo clínico (bio) do paciente. Por enquanto só em memória, até existir endpoint. */
   updatePatientBio: (bio: string) => void;
+  /** Define o paciente exibido no Dashboard/Prontuário (usado por "Meus Pacientes" e pela Agenda). */
+  selectPatient: (patient: Patient) => void;
 }
 
 const SessionContext = createContext<SessionContextValue | null>(null);
@@ -86,6 +88,11 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
+  const selectPatient = useCallback((selected: Patient) => {
+    setPatient(selected);
+    setHeaderPatientName(selected.name);
+  }, []);
+
   const updatePatientBio = useCallback((bio: string) => {
     setPatient((current) => ({ ...current, bio }));
   }, []);
@@ -130,8 +137,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   );
 
   const value = useMemo(
-    () => ({ patient, headerPatientName, liveActive, stream, joinSession, updatePatientBio }),
-    [patient, headerPatientName, liveActive, stream, joinSession, updatePatientBio],
+    () => ({ patient, headerPatientName, liveActive, stream, joinSession, updatePatientBio, selectPatient }),
+    [patient, headerPatientName, liveActive, stream, joinSession, updatePatientBio, selectPatient],
   );
 
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;

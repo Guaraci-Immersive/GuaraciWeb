@@ -1,0 +1,252 @@
+/* ==========================================================
+   AGENDA
+========================================================== */
+
+.agenda-page {
+    height: calc(100vh - var(--header-height));
+    padding: 20px 28px 22px;
+    overflow-y: auto;
+}
+
+.agenda {
+    padding: 24px;
+}
+
+.agenda__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-bottom: 20px;
+}
+
+.agenda__summary {
+    margin-top: 4px;
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+}
+
+.agenda__nav {
+    display: flex;
+    gap: 8px;
+}
+
+.agenda__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    height: 36px;
+    padding: 0 14px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface);
+    color: var(--color-text-secondary);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    transition: background-color var(--transition-fast);
+}
+
+.agenda__button:hover:not(:disabled) {
+    background-color: var(--color-primary-light);
+    color: var(--color-primary-dark);
+}
+
+.agenda__button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.agenda__button--icon {
+    padding: 0;
+    font-size: 1.2rem;
+    line-height: 1;
+}
+
+/* Semana */
+
+.agenda__week {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+}
+
+.agenda-day {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface-soft);
+}
+
+.agenda-day--today {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2px var(--color-primary-ring);
+    background-color: var(--color-surface);
+}
+
+.agenda-day__header {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--color-border-light);
+}
+
+.agenda-day__weekday {
+    color: var(--color-text);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.agenda-day__date {
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+    font-variant-numeric: tabular-nums;
+}
+
+.agenda-day__today {
+    margin-left: auto;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background-color: var(--color-primary);
+    color: #ffffff;
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+.agenda-day__empty {
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+}
+
+.agenda-day__list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Consulta */
+
+.appointment {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 3px;
+    padding: 9px 10px;
+    border: 1px solid var(--color-border-light);
+    border-left: 3px solid var(--color-primary);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface);
+}
+
+.appointment--confirmed {
+    border-left-color: var(--color-success);
+}
+
+.appointment--done {
+    border-left-color: var(--color-text-muted);
+}
+
+.appointment--cancelled {
+    border-left-color: var(--color-danger);
+    opacity: 0.75;
+}
+
+.appointment__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+}
+
+.appointment__time {
+    color: var(--color-text);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.appointment__patient {
+    overflow: hidden;
+    color: var(--color-link);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.appointment__patient:hover {
+    color: var(--color-link-dark);
+    text-decoration: underline;
+}
+
+.appointment--cancelled .appointment__patient {
+    text-decoration: line-through;
+}
+
+.appointment__type {
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+}
+
+.status-badge {
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.status-badge--scheduled {
+    background-color: var(--color-primary-light);
+    color: var(--color-primary-dark);
+}
+
+.status-badge--confirmed {
+    background-color: var(--color-success-light);
+    color: var(--color-success-text);
+}
+
+.status-badge--done {
+    background-color: #e8eded;
+    color: var(--color-text-secondary);
+}
+
+.status-badge--cancelled {
+    background-color: rgba(229, 83, 83, 0.12);
+    color: var(--color-danger-text);
+}
+
+/* Telas largas: a semana inteira (7 dias) em uma única linha */
+@media (min-width: 1300px) {
+    .agenda__week {
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 1200px) {
+    .agenda-page {
+        height: auto;
+    }
+}
+
+@media (max-width: 680px) {
+    .agenda-page {
+        padding: 16px;
+    }
+
+    .agenda__header {
+        flex-direction: column;
+    }
+
+    .agenda__week {
+        grid-template-columns: 1fr;
+    }
+}
