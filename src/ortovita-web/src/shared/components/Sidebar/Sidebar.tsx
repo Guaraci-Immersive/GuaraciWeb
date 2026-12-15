@@ -1,7 +1,9 @@
 import { NavLink } from "react-router-dom";
-import { doctorProfile } from "@/features/profile/data";
+import { NotificationBadge } from "@/features/notifications/NotificationBadge";
+import { useProfile } from "@/features/profile/ProfileContext";
 import { Icon, type IconName } from "@/shared/components/Icon/Icon";
 import { brand } from "@/shared/config/brand";
+import { StatusControl } from "./StatusControl";
 import "./Sidebar.css";
 
 interface NavItem {
@@ -9,6 +11,8 @@ interface NavItem {
   label: string;
   icon: IconName;
   end?: boolean;
+  /** Mostra o contador de notificações não lidas. */
+  badge?: boolean;
 }
 
 interface NavGroup {
@@ -36,12 +40,14 @@ const navigation: NavGroup[] = [
     title: "CONFIGURAÇÕES",
     items: [
       { to: "/perfil", label: "Perfil", icon: "user" },
-      { to: "/notificacoes", label: "Notificações", icon: "bell" },
+      { to: "/notificacoes", label: "Notificações", icon: "bell", badge: true },
     ],
   },
 ];
 
 export function Sidebar() {
+  const { profile, registrationLabel } = useProfile();
+
   return (
     <aside className="sidebar" id="sidebar">
       <div className="sidebar__content">
@@ -71,6 +77,7 @@ export function Sidebar() {
                     <Icon name={item.icon} size={20} />
                   </span>
                   <span className="navigation__label">{item.label}</span>
+                  {item.badge && <NotificationBadge inline />}
                 </NavLink>
               ))}
             </div>
@@ -87,32 +94,24 @@ export function Sidebar() {
           </div>
         </nav>
 
-        <section className="doctor-profile" aria-label="Perfil do médico">
-          <div className="doctor-profile__main">
-            <div className="doctor-profile__avatar" aria-label="Ícone do perfil do médico">
-              <Icon name="user" size={22} />
+        <section className="doctor-profile" aria-label="Perfil do profissional">
+          <NavLink to="/perfil" className="doctor-profile__main" aria-label={`Abrir perfil de ${profile.name}`}>
+            <div className="doctor-profile__avatar">
+              {profile.photo ? <img src={profile.photo} alt="" /> : <Icon name="user" size={22} />}
             </div>
 
             <div className="doctor-profile__information">
-              <strong className="doctor-profile__name">{doctorProfile.name}</strong>
-              <span className="doctor-profile__crm">{doctorProfile.crm}</span>
+              <strong className="doctor-profile__name">{profile.name}</strong>
+              <span className="doctor-profile__crm">{registrationLabel}</span>
             </div>
-          </div>
+          </NavLink>
 
-          <div className="doctor-profile__status">
-            <span className="status-indicator status-indicator--online" aria-hidden="true"></span>
-            <span>{doctorProfile.status}</span>
-          </div>
+          <StatusControl />
 
-          <button
-            type="button"
-            className="doctor-profile__edit"
-            aria-label="Editar perfil"
-            onClick={() => console.log("Perfil selecionado para edição:", doctorProfile)}
-          >
+          <NavLink to="/perfil" className="doctor-profile__edit" aria-label="Editar perfil">
             <span aria-hidden="true">↗</span>
             <span>Editar perfil</span>
-          </button>
+          </NavLink>
         </section>
       </div>
     </aside>
