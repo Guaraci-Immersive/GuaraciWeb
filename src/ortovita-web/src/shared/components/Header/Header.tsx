@@ -1,10 +1,14 @@
 import { Icon } from "@/shared/components/Icon/Icon";
+import { Link } from "react-router-dom";
+import { NotificationBadge } from "@/features/notifications/NotificationBadge";
+import { useNotifications } from "@/features/notifications/NotificationsContext";
 import { useSession } from "@/features/session/SessionContext";
 import { GamesMenu } from "./GamesMenu";
 import "./Header.css";
 
 export function Header() {
   const { headerPatientName } = useSession();
+  const { unreadCount } = useNotifications();
 
   return (
     <header className="header">
@@ -18,9 +22,14 @@ export function Header() {
       <GamesMenu />
 
       <div className="header__actions">
-        <button type="button" className="header__action" aria-label="Notificações">
+        <Link
+          to="/notificacoes"
+          className="header__action notification-bell"
+          aria-label={unreadCount > 0 ? `Notificações (${unreadCount} não lidas)` : "Notificações"}
+        >
           <Icon name="bell" size={22} />
-        </button>
+          <NotificationBadge />
+        </Link>
       </div>
     </header>
   );

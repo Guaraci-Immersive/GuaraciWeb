@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { doctorProfile } from "@/features/profile/data";
+import { useProfile } from "@/features/profile/ProfileContext";
 import { useSession } from "@/features/session/SessionContext";
 import { EvolutionDialog } from "./components/EvolutionDialog";
 import { EvolutionTimeline } from "./components/EvolutionTimeline";
@@ -12,6 +12,7 @@ const NOTICE_TIMEOUT_MS = 4000;
 /** Prontuário médico e evolução (menu: Histórico). */
 export function RecordsPage() {
   const { patient } = useSession();
+  const { profile } = useProfile();
   const { evolutions, addEvolution } = useEvolutions();
   const [dialogOpen, setDialogOpen] = useState(false);
   const [notice, setNotice] = useState("");
@@ -56,7 +57,7 @@ export function RecordsPage() {
 
       <EvolutionDialog
         open={dialogOpen}
-        professional={doctorProfile.name}
+        professional={profile.name}
         onClose={() => setDialogOpen(false)}
         onSubmit={handleSubmit}
       />

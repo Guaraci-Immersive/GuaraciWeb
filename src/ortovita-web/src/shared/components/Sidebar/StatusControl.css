@@ -1,0 +1,110 @@
+/* ==========================================================
+   STATUS DE DISPONIBILIDADE (rodapé da sidebar)
+========================================================== */
+
+.status-control {
+    position: relative;
+}
+
+.status-control__button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 0;
+    border-radius: var(--radius-xs);
+    color: rgba(255, 255, 255, 0.9);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    text-align: left;
+    transition: color var(--transition-fast);
+}
+
+.status-control__button:hover {
+    color: #ffffff;
+}
+
+/* A bolinha fica centralizada na mesma coluna do avatar (38px) */
+.status-control__button .status-indicator {
+    flex-shrink: 0;
+    margin: 0 15.5px;
+}
+
+.status-control__chevron {
+    margin-left: auto;
+    font-size: 0.7rem;
+}
+
+.status-indicator--busy {
+    background-color: var(--color-warning);
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.28);
+}
+
+.status-indicator--offline {
+    background-color: #c9d3d5;
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.28);
+}
+
+/* Menu */
+
+.status-control__menu {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 0;
+    z-index: 30;
+    display: flex;
+    min-width: 180px;
+    flex-direction: column;
+    padding: 6px;
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-hover);
+}
+
+.status-control__option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: var(--radius-sm);
+    color: var(--color-text);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-align: left;
+}
+
+.status-control__option:hover,
+.status-control__option:focus-visible {
+    background-color: var(--color-primary-light);
+}
+
+.status-control__option[aria-checked="true"] {
+    color: var(--color-primary-dark);
+}
+
+.status-control__check {
+    margin-left: auto;
+}
+
+/* Dentro do menu (fundo branco) a bolinha não leva o halo branco */
+.status-indicator--flat {
+    box-shadow: none;
+    flex-shrink: 0;
+}
+
+/* Sidebar recolhida: só a bolinha, o menu continua acessível */
+@media (max-width: 900px) {
+    .status-control__label,
+    .status-control__chevron {
+        display: none;
+    }
+
+    .status-control__button {
+        justify-content: center;
+    }
+
+    .status-control__button .status-indicator {
+        margin: 0;
+    }
+}

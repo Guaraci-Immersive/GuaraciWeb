@@ -1,0 +1,218 @@
+/* ==========================================================
+   PERFIL
+========================================================== */
+
+.profile-page {
+    display: flex;
+    height: calc(100vh - var(--header-height));
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px 28px 22px;
+    overflow-y: auto;
+}
+
+.profile {
+    max-width: 760px;
+    padding: 24px;
+}
+
+.profile__header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-bottom: 20px;
+}
+
+.profile__hint {
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+}
+
+.profile__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 38px;
+    padding: 0 16px;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-primary);
+    color: #ffffff;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    white-space: nowrap;
+    transition: background-color var(--transition-fast);
+}
+
+.profile__button:hover:not(:disabled) {
+    background-color: var(--color-primary-dark);
+}
+
+.profile__button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.profile__button--secondary {
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    color: var(--color-text-secondary);
+}
+
+.profile__button--secondary:hover:not(:disabled) {
+    background-color: var(--color-surface-soft);
+}
+
+.profile__link {
+    color: var(--color-link);
+    font-size: var(--text-xs);
+    font-weight: 700;
+}
+
+.profile__link:hover {
+    text-decoration: underline;
+}
+
+/* Foto */
+
+.profile-photo {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.profile-photo__preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 88px;
+    height: 88px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+    color: #ffffff;
+}
+
+.profile-photo__preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-photo__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Formulário */
+
+.profile-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.profile-form__row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 20px;
+}
+
+.profile-form__field {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.profile-form__label {
+    color: var(--color-text);
+    font-size: var(--text-xs);
+    font-weight: 700;
+}
+
+.profile-form__required {
+    color: var(--color-danger-text);
+}
+
+.profile-form__control {
+    width: 100%;
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface-soft);
+    color: var(--color-text);
+    font-size: var(--text-sm);
+    transition:
+        border-color var(--transition-fast),
+        box-shadow var(--transition-fast);
+}
+
+.profile-form__control:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-primary-ring);
+    outline: none;
+}
+
+.profile-form__control[aria-invalid="true"] {
+    border-color: var(--color-danger);
+}
+
+.profile-form__hint {
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+}
+
+.profile-form__error {
+    color: var(--color-danger-text);
+    font-size: var(--text-xs);
+    font-weight: 600;
+}
+
+.profile-form__footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-top: 6px;
+}
+
+.profile__notice {
+    margin-right: auto;
+    color: var(--color-success-text);
+    font-size: var(--text-xs);
+    font-weight: 700;
+}
+
+.profile__notice--info {
+    color: var(--color-text-secondary);
+    font-weight: 600;
+}
+
+@media (max-width: 1200px) {
+    .profile-page {
+        height: auto;
+    }
+}
+
+@media (max-width: 680px) {
+    .profile-page {
+        padding: 16px;
+    }
+
+    .profile-form__row {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-form__footer {
+        flex-wrap: wrap;
+    }
+
+    .profile__notice {
+        width: 100%;
+    }
+}
