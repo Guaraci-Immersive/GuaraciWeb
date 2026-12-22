@@ -1,33 +1,33 @@
-import { NavLink } from "react-router-dom";
-import { games } from "@/features/games/data";
+import { games, getGameUrl } from "@/features/games/data";
+import "./GamesMenu.css";
 
-/** Acesso rápido aos jogos terapêuticos (canto superior direito do cabeçalho). */
+/**
+ * Acesso rápido aos jogos terapêuticos. Os jogos são aplicações web dedicadas, em outra URL
+ * (VITE_GAMES_BASE_URL), então abrem em nova aba: o profissional não perde a sessão LIVE.
+ */
 export function GamesMenu() {
   return (
     <nav className="games-menu" aria-label="Jogos terapêuticos">
       <span className="games-menu__label">Jogos</span>
 
-      {games.map((game) =>
-        game.externalUrl ? (
-          <a
-            key={game.id}
-            className="games-menu__item"
-            href={game.externalUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+      {games.map((game) => {
+        const url = getGameUrl(game);
+
+        return url ? (
+          <a key={game.id} className="games-menu__item" href={url} target="_blank" rel="noopener noreferrer">
             {game.name}
           </a>
         ) : (
-          <NavLink
+          <span
             key={game.id}
-            to={game.to ?? `/jogos/${game.id}`}
-            className={({ isActive }) => `games-menu__item${isActive ? " games-menu__item--active" : ""}`}
+            className="games-menu__item games-menu__item--disabled"
+            aria-disabled="true"
+            title="URL dos jogos não configurada (VITE_GAMES_BASE_URL)"
           >
             {game.name}
-          </NavLink>
-        ),
-      )}
+          </span>
+        );
+      })}
     </nav>
   );
 }

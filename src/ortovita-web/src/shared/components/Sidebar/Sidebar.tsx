@@ -1,4 +1,5 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
+import { useAuth } from "@/features/auth/AuthContext";
 import { NotificationBadge } from "@/features/notifications/NotificationBadge";
 import { useProfile } from "@/features/profile/ProfileContext";
 import { Icon, type IconName } from "@/shared/components/Icon/Icon";
@@ -47,6 +48,13 @@ const navigation: NavGroup[] = [
 
 export function Sidebar() {
   const { profile, registrationLabel } = useProfile();
+  const { logout } = useAuth();
+  const navigate = useNavigate();
+
+  function handleLogout() {
+    navigate("/login", { replace: true });
+    logout();
+  }
 
   return (
     <aside className="sidebar" id="sidebar">
@@ -84,8 +92,7 @@ export function Sidebar() {
           ))}
 
           <div className="navigation__group">
-            {/* TODO: encerrar a sessão do usuário quando a autenticação existir. */}
-            <button type="button" className="navigation__item">
+            <button type="button" className="navigation__item" onClick={handleLogout}>
               <span className="navigation__icon" aria-hidden="true">
                 ↪
               </span>

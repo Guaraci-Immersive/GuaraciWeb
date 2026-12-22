@@ -1,5 +1,4 @@
 import { Client, type IMessage } from "@stomp/stompjs";
-import SockJS from "sockjs-client";
 import { env } from "@/shared/config/env";
 import { enterTransmission, type Transmission } from "./liveApi";
 
@@ -92,7 +91,10 @@ export class LiveSession {
     return pc;
   }
 
-  private connectWebSocket(): Promise<void> {
+  private async connectWebSocket(): Promise<void> {
+    // SockJS só é carregado quando uma sessão LIVE começa (fora dela, nenhuma página o executa).
+    const { default: SockJS } = await import("sockjs-client");
+
     return new Promise((resolve, reject) => {
       const client = new Client({
         webSocketFactory: () => new SockJS(env.wsEndpoint),
