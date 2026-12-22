@@ -1,0 +1,10 @@
+/* Botão de jogo sem URL configurada (VITE_GAMES_BASE_URL ausente) */
+.games-menu__item--disabled {
+    border-color: var(--color-border);
+    color: var(--color-text-muted);
+    cursor: not-allowed;
+}
+
+.games-menu__item--disabled:hover {
+    background-color: var(--color-surface);
+}
